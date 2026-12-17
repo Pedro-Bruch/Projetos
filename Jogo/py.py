@@ -9,6 +9,7 @@ level = 1
 xp_neces = 250
 tutorial_treinamento = True
 saldo = 0
+stamina = 45
 #def menu():
 
 vida_treinamento = {
@@ -43,6 +44,29 @@ def ganhar_xp():
         print("você subiu um nível.")
         time.sleep(1)
         
+def luta_formiga():
+    global vida, vida_treinamento, dano
+    vida_fixa = vida
+    vida_fixa = vida
+    vida_formiga = vida_treinamento["formiga"]
+    clear()
+    print("começando a luta...")
+    time.sleep(1)
+    print("Você começa atacando, tenha uma boa luta.")
+    
+    while True:
+        print("="*50)
+        print("             LUTA")
+        print("="*50)
+        print(f"Formiga = {vida_formiga}/{vida_treinamento["formiga"]} hp")
+        print(f"Você = {vida}/{vida_fixa}\n")
+        print(f"Dano = {dano}")
+        print(f"Stamina = {stamina}")
+        print(f"[1] - Ataque normal")
+        print(f"[2] - Feitiços")
+        print(f"[3] - Recuperar Stamina")
+        
+        
 def menu_treinamento():
     global xp, tutorial_treinamento
     clear()
@@ -54,6 +78,7 @@ def menu_treinamento():
         time.sleep(2)
         print("Vamos começar olhando o primeiro mob.")
         time.sleep(1)
+        clear()
         print("="*50)
         print("              ÁREA DE TREINAMENTO")
         print("="*50)
@@ -63,14 +88,8 @@ def menu_treinamento():
         time.sleep(1)
         esc = int(input("Clique 1 para lutar contra a formiga: "))
         if esc == 1:
-            vida_fixa = vida
-            vida_formiga = vida_treinamento["formiga"]
-            clear()
-            print("começando a luta...")
-            time.sleep(1)
-            print(f"Formiga {vida_formiga}/{vida_treinamento["formiga"]} hp")
-            print(f"Você {vida}/{vida_fixa}")
-            print("Você começa atacando, tenha uma boa luta.")
+            luta_formiga()
+            
         
         
     else:
